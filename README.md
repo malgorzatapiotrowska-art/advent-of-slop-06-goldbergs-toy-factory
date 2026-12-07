@@ -1,32 +1,31 @@
-# My Advent of AI Slop entry
+# Goldberg’s toy factory
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 6 of [Advent of AI Slop](https://advent-of-slop.quesma.com). A toy factory you build the way you build a town in
+an old turn-based strategy game: one painted panorama, a build menu of plans with costs and prerequisites, one
+building a day, and resources that come in every morning.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Production buildings (sawmill, gear works, coil tower, paint vats, marble fountain, and the shop that grows into a
+guild and then a grand workshop) pay for the contraptions. The contraptions link up into one chain reaction: marble
+fountain, zig-zag ramp, domino run, swinging boot, bellows and pinwheel, teapot catapult, teddy conveyor, rocket
+elevator and the grand gift wrapper. At the end of each day the machine runs as far as it is built, and every part
+the marble gets through makes a toy. Finish the whole machine to win; a plain run takes about 18 days.
 
-## Publishing
+**Build** (or `B`), **Pull lever** to watch the machine, **End day** (or `E`). Progress is saved in the browser.
+Add `?demo` to the address to see the finished factory.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Sources
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+None. The scene, every building and the sounds are drawn and synthesised in code (`src/main.ts`).
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
-
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+Built by Claude (Opus 5.5, model `claude-opus-5-5`) as an agent in a Claude chat session, from a one-line brief:
+build it the way towns are built in a classic fantasy strategy game. Vite and TypeScript, from the
+[Advent of AI Slop template](https://github.com/QuesmaOrg/advent-of-slop-template). Token usage was not measured
+precisely: on the order of 150k tokens.
 
 ```sh
 pnpm install
-pnpm dev      # http://localhost:5173/
+pnpm dev
 pnpm build
 ```
